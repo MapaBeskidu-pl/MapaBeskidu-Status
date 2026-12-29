@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-29T02:26:10.851Z",
+  "lastUpdate": "2026-12-29T09:55:28.654Z",
   "endpoints": {
     "frontend": {
       "name": "Mapa Beskidu (Frontend)",
@@ -3200,6 +3200,12 @@
           "timestamp": "2026-12-29T02:26:10.851Z",
           "status": 200,
           "time": 457,
+          "success": true
+        },
+        {
+          "timestamp": "2026-12-29T09:55:28.654Z",
+          "status": 200,
+          "time": 650,
           "success": true
         }
       ]
@@ -6404,6 +6410,12 @@
           "status": 404,
           "time": 351,
           "success": false
+        },
+        {
+          "timestamp": "2026-12-29T09:55:28.654Z",
+          "status": 404,
+          "time": 463,
+          "success": false
         }
       ]
     },
@@ -9606,6 +9618,12 @@
           "timestamp": "2026-12-29T02:26:10.851Z",
           "status": 404,
           "time": 901,
+          "success": false
+        },
+        {
+          "timestamp": "2026-12-29T09:55:28.654Z",
+          "status": 404,
+          "time": 1100,
           "success": false
         }
       ]
