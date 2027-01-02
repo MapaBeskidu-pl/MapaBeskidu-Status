@@ -4,9 +4,14 @@ const http = require('http');
 
 const ENDPOINTS = [
   { id: 'frontend', name: 'Mapa Beskidu (Frontend)', url: 'https://mapabeskidu.pl', critical: true },
-  { id: 'backend', name: 'API PHP (Backend)', url: 'https://mapabeskidu.pl/api/get-alerts.php', critical: false },
-  { id: 'imgw', name: 'API IMGW (Alerty)', url: 'https://meteo.imgw.pl/api/meteo/messages/2/osmet/latest/json', critical: false }
+  { id: 'hazards-api', name: 'API zagrożeń (Supabase)', url: 'https://soszajfpzjjpfhymousc.supabase.co/functions/v1/hazards/state', critical: false },
+  { id: 'imgw-warnings', name: 'Ostrzeżenia IMGW-PIB (dane publiczne)', url: 'https://danepubliczne.imgw.pl/api/data/warningsmeteo', critical: false }
 ];
+
+const RETIRED_ENDPOINTS = {
+  backend: 'Sonda pytała o https://mapabeskidu.pl/api/get-alerts.php. Plik usunięto z serwisu we wrześniu 2026, więc wpisy 404 nie opisują awarii.',
+  imgw: 'Sonda pytała o https://meteo.imgw.pl/api/meteo/messages/2/osmet/latest/json. Strona nie korzysta z tego adresu, więc wpisy 404 nie opisują awarii.'
+};
 
 const HISTORY_FILE = './history.json';
 const DISCORD_WEBHOOK = process.env.DISCORD_WEBHOOK;
@@ -27,6 +32,7 @@ function fetchUrl(url, timeoutMs = 15000) {
     };
     
     const req = lib.get(options, (res) => {
+      res.resume();
       resolve({
         status: res.statusCode,
         time: Date.now() - start,
@@ -90,6 +96,13 @@ async function main() {
     }
   }
 
+  for (const [id, note] of Object.entries(RETIRED_ENDPOINTS)) {
+    if (history.endpoints[id]) {
+      history.endpoints[id].retired = true;
+      history.endpoints[id].note = note;
+    }
+  }
+
   const now = new Date();
   let hasCriticalError = false;
 
@@ -116,7 +129,6 @@ async function main() {
       await sendDiscordNotification(ep, result);
     }
     
-    // Czyszczenie starej historii (zatrzymujemy maks 1000 wpisów, ok. 10 dni przy checku co 15min)
     if (history.endpoints[ep.id].logs.length > 1000) {
       history.endpoints[ep.id].logs = history.endpoints[ep.id].logs.slice(-1000);
     }
