@@ -6,7 +6,7 @@
     <title>Mapa Beskidu - Status Systemów</title>
     
     <!-- SEO & AI Optimization -->
-    <meta name="description" content="Oficjalna strona statusowa dla Mapa Beskidu. Sprawdź dostępność usług, API oraz powiadomień hydrologicznych w czasie rzeczywistym.">
+    <meta name="description" content="Oficjalna strona statusowa dla Mapa Beskidu. Sprawdź dostępność strony, API zagrożeń i ostrzeżeń IMGW-PIB według ostatnich testów.">
     <meta name="robots" content="index, follow">
     
     <!-- Tailwind CSS -->
@@ -62,9 +62,9 @@
             <h4 class="font-bold mb-2">O systemie</h4>
             <p>
                 To jest oficjalna strona monitorująca działanie usług portalu <strong><a href="https://mapabeskidu.pl" class="text-blue-600 hover:underline">Mapa Beskidu</a></strong>.
-                Monitorujemy dostępność głównej aplikacji webowej (Frontend), serwerów API (PHP Backend) odpowiedzialnych za punkty POI i logowanie, a także integracji zewnętrznych (IMGW), które dostarczają ostrzeżenia meteorologiczne dla Beskidów.
+                Monitorujemy stronę główną, API zagrożeń na szlakach (Supabase) i publiczne ostrzeżenia meteorologiczne IMGW-PIB, z których korzysta mapa. Dwie wycofane sondy (stare API PHP i stary adres IMGW) zostają w pliku <code>history.json</code> jako zapis, ale nie liczą się do dostępności.
             </p>
-            <p class="mt-2 text-xs text-slate-400">System automatycznie diagnozuje błędy i powiadamia redakcję o usterkach w czasie rzeczywistym. Hosted on GitHub Pages.</p>
+            <p class="mt-2 text-xs text-slate-400">Harmonogram GitHub Actions przewiduje test co 15 minut, ale GitHub opóźnia i pomija zadania: od 2.09.2026 do 2.01.2027 mediana odstępu wyniosła 4,8 godziny.</p>
         </div>
     </main>
 
@@ -95,7 +95,12 @@
             let container = document.getElementById('endpoints-container');
             container.innerHTML = '';
 
-            Object.values(data.endpoints).forEach(ep => {
+            const retiredIds = ['backend', 'imgw'];
+            const activeEndpoints = Object.entries(data.endpoints)
+                .filter(([id, ep]) => !ep.retired && !retiredIds.includes(id))
+                .map(([, ep]) => ep);
+
+            activeEndpoints.forEach(ep => {
                 const logs = ep.logs || [];
                 const lastLog = logs.length > 0 ? logs[logs.length - 1] : null;
                 const isUp = lastLog && lastLog.success;
