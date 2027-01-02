@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2027-01-02T10:52:15.246Z",
+  "lastUpdate": "2027-01-02T14:25:15.521Z",
   "endpoints": {
     "frontend": {
       "name": "Mapa Beskidu (Frontend)",
@@ -3296,6 +3296,12 @@
           "timestamp": "2027-01-02T10:52:15.246Z",
           "status": 200,
           "time": 411,
+          "success": true
+        },
+        {
+          "timestamp": "2027-01-02T14:25:15.521Z",
+          "status": 200,
+          "time": 828,
           "success": true
         }
       ]
@@ -6597,7 +6603,9 @@
           "time": 261,
           "success": false
         }
-      ]
+      ],
+      "retired": true,
+      "note": "Sonda pytała o https://mapabeskidu.pl/api/get-alerts.php. Plik usunięto z serwisu we wrześniu 2026, więc wpisy 404 nie opisują awarii."
     },
     "imgw": {
       "name": "API IMGW (Alerty)",
@@ -9895,6 +9903,30 @@
           "status": 404,
           "time": 661,
           "success": false
+        }
+      ],
+      "retired": true,
+      "note": "Sonda pytała o https://meteo.imgw.pl/api/meteo/messages/2/osmet/latest/json. Strona nie korzysta z tego adresu, więc wpisy 404 nie opisują awarii."
+    },
+    "hazards-api": {
+      "name": "API zagrożeń (Supabase)",
+      "logs": [
+        {
+          "timestamp": "2027-01-02T14:25:15.521Z",
+          "status": 200,
+          "time": 1285,
+          "success": true
+        }
+      ]
+    },
+    "imgw-warnings": {
+      "name": "Ostrzeżenia IMGW-PIB (dane publiczne)",
+      "logs": [
+        {
+          "timestamp": "2027-01-02T14:25:15.521Z",
+          "status": 200,
+          "time": 1012,
+          "success": true
         }
       ]
     }
